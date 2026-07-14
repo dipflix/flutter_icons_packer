@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Icon Packer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">🅵 Icon Packer</div>
+    <button id="btn-new-pack" class="btn btn-primary btn-block">+ New pack</button>
+    <div id="pack-list" class="pack-list"></div>
+    <div class="sidebar-footer">
+      <button id="btn-import" class="btn btn-ghost btn-block">Import pack (.json)</button>
+      <input type="file" id="import-input" accept=".json" hidden>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="empty-state" class="empty-state hidden">
+      <h1>Flutter Icon Packer</h1>
+      <p>SVG icons to TTF font to a ready Flutter package.</p>
+      <p>Create a pack on the left to get started.</p>
+    </div>
+
+    <div id="pack-view" class="hidden">
+      <header class="pack-header">
+        <div class="fields">
+          <label>Pack name (package)
+            <input id="f-name" placeholder="my_icons" spellcheck="false">
+          </label>
+          <label>Font family
+            <input id="f-family" placeholder="MyIcons" spellcheck="false">
+          </label>
+          <label>Dart class
+            <input id="f-class" placeholder="MyIcons" spellcheck="false">
+          </label>
+          <label class="check-label" title="Rebuilds SVG into a valid single outline: fixes fill-rule=evenodd issues and strokes. Slow on first run, cached after that.">
+            <input type="checkbox" id="f-fix" checked> Fix SVG
+          </label>
+        </div>
+        <div class="actions">
+          <button id="btn-build" class="btn btn-primary">Build font</button>
+          <button id="btn-download" class="btn btn-accent">Download Flutter package (.zip)</button>
+          <button id="btn-export" class="btn btn-ghost">Export pack</button>
+          <button id="btn-delete-pack" class="btn btn-danger-ghost">Delete pack</button>
+        </div>
+      </header>
+
+      <div id="dropzone" class="dropzone">
+        <p><b>Drop SVG files here</b> or <label class="link" for="file-input">choose files</label></p>
+        <p class="hint">Icons must use fills. Strokes are not converted into the font.</p>
+        <input type="file" id="file-input" accept=".svg,image/svg+xml" multiple hidden>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+
+      <section class="icons-section">
+        <div class="section-head">
+          <h2>Icons <span id="icon-count" class="count"></span></h2>
+          <div class="view-toggle" id="preview-toggle-wrap">
+            <span class="hint" id="font-hint">Build the font to preview glyphs</span>
+          </div>
+        </div>
+        <div id="icon-grid" class="icon-grid"></div>
+      </section>
+
+      <section id="font-section" class="font-section hidden">
+        <h2>Built font preview</h2>
+        <div class="size-row">
+          <span>Size: <b id="size-label">48px</b></span>
+          <input type="range" id="size-range" min="12" max="128" value="48">
+        </div>
+        <div id="font-preview" class="font-preview"></div>
+
+        <h2>Dart code</h2>
+        <div class="code-wrap">
+          <button id="btn-copy" class="btn btn-ghost btn-copy">Copy</button>
+          <pre id="dart-code"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="module" src="js/main.mjs"></script>
+</body>
+</html>
