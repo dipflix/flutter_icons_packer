@@ -5,10 +5,25 @@ export function uid() {
 }
 
 export function nextCodepoint(pack) {
-  let cp = 0xe900;
   const used = new Set(pack.icons.map((i) => i.unicode));
-  while (used.has(cp)) cp++;
-  return cp;
+  for (let cp = 0xe900; cp <= 0xf8ff; cp++) {
+    if (!used.has(cp)) return cp;
+  }
+  for (let cp = 0xe000; cp < 0xe900; cp++) {
+    if (!used.has(cp)) return cp;
+  }
+  throw new Error('The Unicode Private Use Area is exhausted');
+}
+
+export function syncBuiltCodepoints(pack, builtIcons) {
+  let changed = false;
+  for (let index = 0; index < pack.icons.length; index++) {
+    const unicode = builtIcons[index]?.unicode;
+    if (!Number.isInteger(unicode) || pack.icons[index].unicode === unicode) continue;
+    pack.icons[index].unicode = unicode;
+    changed = true;
+  }
+  return changed;
 }
 
 export function baseName(fileName) {

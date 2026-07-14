@@ -2,7 +2,7 @@
 
 import { buildFont as buildFontRequest, downloadPackage as downloadPackageRequest, startFixPolling } from './api.mjs';
 import { $ } from './dom.mjs';
-import { baseName, nextCodepoint, uid } from './icons.mjs';
+import { baseName, nextCodepoint, syncBuiltCodepoints, uid } from './icons.mjs';
 import {
   createPack,
   currentPack,
@@ -63,6 +63,7 @@ export async function buildFont() {
 
   try {
     const data = await buildFontRequest(packPayload());
+    if (syncBuiltCodepoints(pack, data.icons)) touch(pack);
     const bytes = Uint8Array.from(atob(data.ttf), (c) => c.charCodeAt(0));
     state.loadedFamily = `${data.family}_build_${++state.buildCounter}`;
     const face = new FontFace(state.loadedFamily, bytes.buffer);

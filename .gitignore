@@ -23,3 +23,6 @@ pubspec.lock
 Thumbs.db
 
 .claude/
+.codex/
+.agents/
+graphify-out/

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check src/app.js && node --check src/routes/api.js && node --check src/services/fontService.js && node --check src/services/iconNormalizer.js && node --check src/services/packageService.js && node --check src/services/svgFixer.js && node --check src/generators/flutterFiles.js && node --check src/utils/names.js && node --check src/config/paths.js && node --check public/js/actions.mjs && node --check public/js/api.mjs && node --check public/js/dom.mjs && node --check public/js/icons.mjs && node --check public/js/main.mjs && node --check public/js/state.mjs && node --check public/js/ui.mjs"
+    "check": "node --check server.js && node --check src/app.js && node --check src/routes/api.js && node --check src/services/fontService.js && node --check src/services/iconNormalizer.js && node --check src/services/packageService.js && node --check src/services/svgFixer.js && node --check src/services/svgFixerWorker.js && node --check src/generators/flutterFiles.js && node --check src/utils/names.js && node --check src/config/paths.js && node --check public/js/actions.mjs && node --check public/js/api.mjs && node --check public/js/dom.mjs && node --check public/js/icons.mjs && node --check public/js/main.mjs && node --check public/js/state.mjs && node --check public/js/ui.mjs",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
@@ -11,6 +12,7 @@
   "description": "SVG icons to Flutter icon font packer",
   "dependencies": {
     "archiver": "^7.0.1",
+    "domino": "^2.1.7",
     "express": "^5.2.1",
     "oslllo-svg-fixer": "^6.0.1",
     "svg2ttf": "^6.1.0",
